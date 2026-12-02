@@ -4,7 +4,7 @@
  */
 package io.strimzi.testclients.unit.common.records.consumer.http;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.JacksonException;
 import io.strimzi.testclients.common.records.consumer.http.ConsumerRecord;
 import io.strimzi.testclients.common.records.consumer.http.ConsumerRecordUtils;
 import org.junit.jupiter.api.Test;
@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class ConsumerRecordUtilsTest {
 
     @Test
-    void testParseConsumerRecordsWithTimestampFromJson() throws JsonProcessingException {
+    void testParseConsumerRecordsWithTimestampFromJson() throws JacksonException {
         String response = "[{\"topic\":\"random-topic\",\"key\":\"key-0\",\"value\":\"Hello world-0\",\"partition\":0,\"offset\":0,\"timestamp\":\"1722874490\"}]";
 
         ConsumerRecord expectedResult = new ConsumerRecord();
@@ -34,7 +34,7 @@ public class ConsumerRecordUtilsTest {
     }
 
     @Test
-    void testParseConsumerRecordsWithoutTimestampFromJson() throws JsonProcessingException {
+    void testParseConsumerRecordsWithoutTimestampFromJson() throws JacksonException {
         String response = "[{\"topic\":\"random-topic\",\"key\":\"key-0\",\"value\":\"Hello world-0\",\"partition\":0,\"offset\":0}]";
 
         ConsumerRecord expectedResult = new ConsumerRecord();
@@ -54,6 +54,6 @@ public class ConsumerRecordUtilsTest {
     void testParseConsumerRecordsWithWrongValue() {
         String response = "Completely random response";
 
-        assertThrows(JsonProcessingException.class, () -> ConsumerRecordUtils.parseConsumerRecordsFromJson(response));
+        assertThrows(JacksonException.class, () -> ConsumerRecordUtils.parseConsumerRecordsFromJson(response));
     }
 }

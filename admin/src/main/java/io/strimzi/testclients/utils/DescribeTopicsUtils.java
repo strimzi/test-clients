@@ -4,9 +4,9 @@
  */
 package io.strimzi.testclients.utils;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.strimzi.testclients.models.KafkaTopicDescription;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 
@@ -22,9 +22,9 @@ public class DescribeTopicsUtils {
      * @param outputFormat The output format to be used for generating the string representation.
      * @param kafkaTopicDescriptionList A list of KafkaTopicDescription objects to be represented as a string.
      * @return A string representation of the provided list of KafkaTopicDescription objects, formatted according to the specified output format.
-     * @throws JsonProcessingException If an error occurs during JSON serialization when the output format is JSON.
+     * @throws JacksonException If an error occurs during JSON serialization when the output format is JSON.
      */
-    public static String getOutput(OutputFormat outputFormat, List<KafkaTopicDescription> kafkaTopicDescriptionList) throws JsonProcessingException {
+    public static String getOutput(OutputFormat outputFormat, List<KafkaTopicDescription> kafkaTopicDescriptionList) throws JacksonException {
         return switch (outputFormat) {
             case PLAIN -> getPlain(kafkaTopicDescriptionList);
             case JSON -> getJson(kafkaTopicDescriptionList);
@@ -52,9 +52,9 @@ public class DescribeTopicsUtils {
      *
      * @param kafkaTopicDescriptionList A list of KafkaTopicDescription objects.
      * @return A JSON string representation of topics.
-     * @throws JsonProcessingException If an error occurs during serialization to JSON.
+     * @throws JacksonException If an error occurs during serialization to JSON.
      */
-    private static String getJson(List<KafkaTopicDescription> kafkaTopicDescriptionList) throws JsonProcessingException {
+    private static String getJson(List<KafkaTopicDescription> kafkaTopicDescriptionList) throws JacksonException {
         ObjectMapper mapper = new ObjectMapper();
         return mapper.writeValueAsString(kafkaTopicDescriptionList);
     }

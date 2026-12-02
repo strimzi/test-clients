@@ -4,7 +4,7 @@
  */
 package admin.integration;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
@@ -17,7 +17,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 public class AdminNodeIT extends AbstractIT {
     @Test
-    void testDescribeNodes() throws JsonProcessingException {
+    void testDescribeNodes() throws JacksonException {
         // firstly describe all nodes
         cmd.execute("node", "describe", "--node-ids", "all", "-o", "json");
         ObjectMapper objectMapper = new ObjectMapper();

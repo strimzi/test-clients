@@ -4,7 +4,7 @@
  */
 package admin.integration;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.kafka.clients.admin.NewTopic;
@@ -84,7 +84,7 @@ public class AdminTopicIT extends AbstractIT {
     }
 
     @Test
-    void testDescribeTopic() throws JsonProcessingException {
+    void testDescribeTopic() throws JacksonException {
         String topicName = "describe-topic";
         NewTopic newTopic = new NewTopic(topicName, 3, (short) 2);
         admin.createTopics(List.of(newTopic));
@@ -153,7 +153,7 @@ public class AdminTopicIT extends AbstractIT {
     }
 
     @Test
-    void testFetchOffsetsForTopic() throws JsonProcessingException {
+    void testFetchOffsetsForTopic() throws JacksonException {
         String topicName = "fetch-offsets-topic";
         NewTopic newTopic = new NewTopic(topicName, 1, (short) 1);
         admin.createTopics(List.of(newTopic));

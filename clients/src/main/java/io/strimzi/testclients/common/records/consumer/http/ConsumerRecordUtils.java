@@ -4,7 +4,7 @@
  */
 package io.strimzi.testclients.common.records.consumer.http;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.logging.log4j.LogManager;
@@ -14,7 +14,7 @@ public class ConsumerRecordUtils {
 
     private static final Logger LOGGER = LogManager.getLogger(ConsumerRecordUtils.class);
 
-    public static ConsumerRecord[] parseConsumerRecordsFromJson(String response) throws JsonProcessingException {
+    public static ConsumerRecord[] parseConsumerRecordsFromJson(String response) throws JacksonException {
         ObjectMapper objectMapper = new ObjectMapper();
 
         objectMapper.configure(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY, true);

@@ -4,10 +4,10 @@
  */
 package io.strimzi.testclients.utils;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.kafka.clients.admin.ListOffsetsResult;
 import org.apache.kafka.common.TopicPartition;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,9 +24,9 @@ public class FetchOffsetsUtils {
      * @param outputFormat The output format to be used for generating the string representation.
      * @param kafkaTopicOffsets A map of TopicPartition and ListOffsetsResultInfo objects to be represented as a string.
      * @return A string representation of the provided map of TopicPartition and ListOffsetsResultInfo objects, formatted according to the specified output format.
-     * @throws JsonProcessingException If an error occurs during JSON serialization when the output format is JSON.
+     * @throws JacksonException If an error occurs during JSON serialization when the output format is JSON.
      */
-    public static String getOutput(OutputFormat outputFormat, Map<TopicPartition, ListOffsetsResult.ListOffsetsResultInfo> kafkaTopicOffsets) throws JsonProcessingException {
+    public static String getOutput(OutputFormat outputFormat, Map<TopicPartition, ListOffsetsResult.ListOffsetsResultInfo> kafkaTopicOffsets) throws JacksonException {
         return switch (outputFormat) {
             case PLAIN -> getPlain(kafkaTopicOffsets);
             case JSON -> getJson(kafkaTopicOffsets);
@@ -55,9 +55,9 @@ public class FetchOffsetsUtils {
      *
      * @param kafkaTopicOffsets A map of TopicPartition and ListOffsetsResultInfo objects.
      * @return A JSON string representation of topics.
-     * @throws JsonProcessingException If an error occurs during serialization to JSON.
+     * @throws JacksonException If an error occurs during serialization to JSON.
      */
-    private static String getJson(Map<TopicPartition, ListOffsetsResult.ListOffsetsResultInfo> kafkaTopicOffsets) throws JsonProcessingException {
+    private static String getJson(Map<TopicPartition, ListOffsetsResult.ListOffsetsResultInfo> kafkaTopicOffsets) throws JacksonException {
         ObjectMapper mapper = new ObjectMapper();
 
         Map<String, Object> serializableMap = new HashMap<>();
