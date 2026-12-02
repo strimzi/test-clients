@@ -4,11 +4,11 @@
  */
 package io.strimzi.testclients.utils;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.apache.kafka.common.Node;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 
 import java.util.List;
 
@@ -24,9 +24,9 @@ public class DescribeNodesUtils {
      * @param nodes         list of nodes
      *
      * @return  output of the `node describe` command in specified format
-     * @throws JsonProcessingException  during parsing the JSON
+     * @throws JacksonException  during parsing the JSON
      */
-    public static String getOutput(OutputFormat outputFormat, List<Node> nodes) throws JsonProcessingException {
+    public static String getOutput(OutputFormat outputFormat, List<Node> nodes) throws JacksonException {
         return switch (outputFormat) {
             case PLAIN -> getPlainOutput(nodes);
             case JSON -> getJsonOutput(nodes);
@@ -61,9 +61,9 @@ public class DescribeNodesUtils {
      * Returns the description of the nodes in JSON format.
      * @param nodes     list of nodes that should have output in JSON format
      * @return  the description of the nodes in JSON format.
-     * @throws JsonProcessingException  in case of exception during parsing the JSON object
+     * @throws JacksonException  in case of exception during parsing the JSON object
      */
-    private static String getJsonOutput(List<Node> nodes) throws JsonProcessingException {
+    private static String getJsonOutput(List<Node> nodes) throws JacksonException {
         ObjectMapper mapper = new ObjectMapper();
 
         ObjectNode root = mapper.createObjectNode();

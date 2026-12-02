@@ -4,7 +4,7 @@
  */
 package io.strimzi.testclients.common.records.producer.http;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.JacksonException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -21,7 +21,7 @@ public class OffsetRecordSentUtils {
         }
     }
 
-    public static OffsetRecordSent[] parseOffsetRecordsSent(String response) throws JsonProcessingException {
+    public static OffsetRecordSent[] parseOffsetRecordsSent(String response) throws JacksonException {
         ObjectMapper objectMapper = new ObjectMapper();
 
         JsonNode json = objectMapper.readTree(response);

@@ -4,7 +4,7 @@
  */
 package io.strimzi.testclients.unit.common.records.producer.http;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.JacksonException;
 import io.strimzi.testclients.common.records.producer.http.OffsetRecordSent;
 import io.strimzi.testclients.common.records.producer.http.OffsetRecordSentUtils;
 import org.junit.jupiter.api.Test;
@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class OffsetRecordSentUtilsTest {
 
     @Test
-    void testParseOffsetRecordsSent() throws JsonProcessingException {
+    void testParseOffsetRecordsSent() throws JacksonException {
         String responseExample = "{\"offsets\":[{\"partition\":0,\"offset\":16}]}";
 
         OffsetRecordSent expectedResult = new OffsetRecordSent();
@@ -33,6 +33,6 @@ public class OffsetRecordSentUtilsTest {
     void testParseConsumerRecordsWithWrongValue() {
         String response = "Completely random response";
 
-        assertThrows(JsonProcessingException.class, () -> OffsetRecordSentUtils.parseOffsetRecordsSent(response));
+        assertThrows(JacksonException.class, () -> OffsetRecordSentUtils.parseOffsetRecordsSent(response));
     }
 }
