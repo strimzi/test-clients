@@ -33,6 +33,10 @@ jobs:
         with:
           releaseVersion: ${{ inputs.releaseVersion }}
           artifactSuffix: "test-clients"
+      - name: Check that image references point at the released version
+        run: make check_release_version
+        env:
+          RELEASE_VERSION: ${{ inputs.releaseVersion }}
       - uses: strimzi/github-actions/.github/actions/build/deploy-java@bb4758d4afacd9c0ff8f426395bbbece41fd142a # v4.0
         with:
           gpgPassphrase: ${{ secrets.GPG_PASSPHRASE }}
